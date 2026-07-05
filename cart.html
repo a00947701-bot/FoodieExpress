@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart | FoodieExpress</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: '#ff6b35', dark: '#111827' },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="font-sans antialiased bg-gray-50 text-gray-900 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="bg-white/90 backdrop-blur-lg shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <a href="index.html" class="flex items-center gap-2 text-2xl font-extrabold text-primary">
+          <i class="fa-solid fa-utensils text-2xl"></i> FoodieExpress
+        </a>
+        <div class="hidden md:flex items-center gap-6">
+          <a href="index.html" class="font-semibold text-gray-600 hover:text-primary transition-colors">Home</a>
+          <a href="menu.html" class="font-semibold text-gray-600 hover:text-primary transition-colors">Menu</a>
+          <a href="cart.html" class="font-semibold text-primary relative">
+            <i class="fa-solid fa-cart-shopping text-xl"></i>
+            <span id="cartBadge" class="absolute -top-2 -right-4 bg-primary text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">2</span>
+          </a>
+        </div>
+        <button id="menuBtn" class="md:hidden text-2xl text-gray-700">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="md:hidden hidden bg-white border-t px-4 py-4 space-y-3">
+      <a href="index.html" class="block font-semibold text-gray-600">Home</a>
+      <a href="menu.html" class="block font-semibold text-gray-600">Menu</a>
+      <a href="cart.html" class="block font-semibold text-primary">Cart</a>
+    </div>
+  </nav>
+
+  <main class="flex-1">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+      <!-- Header -->
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h1 class="text-3xl lg:text-4xl font-black text-gray-900">Your Cart</h1>
+          <p class="text-gray-500 mt-1"><span id="itemCount">2</span> items in your cart</p>
+        </div>
+        <button id="clearCart" class="text-red-500 hover:text-red-600 font-semibold text-sm flex items-center gap-2 transition-colors">
+          <i class="fa-solid fa-trash-can"></i> Clear All
+        </button>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-8">
+
+        <!-- Cart Items -->
+        <div class="lg:col-span-2 space-y-4" id="cartItems">
+
+          <div class="cart-item bg-white rounded-2xl p-4 sm:p-6 shadow-md flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=120&q=80" alt="" class="w-20 h-20 rounded-xl object-cover flex-shrink-0">
+            <div class="flex-1 min-w-0">
+              <h5 class="font-bold text-gray-900 text-lg">Cheese Pizza</h5>
+              <p class="text-gray-400 text-sm">₹299 each</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button class="qty-down w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:bg-gray-100 transition-colors">
+                <i class="fa-solid fa-minus text-xs"></i>
+              </button>
+              <span class="qty font-bold text-gray-900 w-6 text-center">2</span>
+              <button class="qty-up w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:bg-gray-100 transition-colors">
+                <i class="fa-solid fa-plus text-xs"></i>
+              </button>
+            </div>
+            <span class="item-total text-xl font-black text-primary w-20 text-right">₹598</span>
+            <button class="remove-item text-gray-300 hover:text-red-500 transition-colors">
+              <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+          </div>
+
+          <div class="cart-item bg-white rounded-2xl p-4 sm:p-6 shadow-md flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=120&q=80" alt="" class="w-20 h-20 rounded-xl object-cover flex-shrink-0">
+            <div class="flex-1 min-w-0">
+              <h5 class="font-bold text-gray-900 text-lg">Chicken Burger</h5>
+              <p class="text-gray-400 text-sm">₹199 each</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button class="qty-down w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:bg-gray-100 transition-colors">
+                <i class="fa-solid fa-minus text-xs"></i>
+              </button>
+              <span class="qty font-bold text-gray-900 w-6 text-center">1</span>
+              <button class="qty-up w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:bg-gray-100 transition-colors">
+                <i class="fa-solid fa-plus text-xs"></i>
+              </button>
+            </div>
+            <span class="item-total text-xl font-black text-primary w-20 text-right">₹199</span>
+            <button class="remove-item text-gray-300 hover:text-red-500 transition-colors">
+              <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Order Summary -->
+        <div class="lg:col-span-1">
+          <div class="bg-white rounded-2xl p-6 shadow-md sticky top-28">
+            <h3 class="text-xl font-bold text-gray-900 mb-6">Order Summary</h3>
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between">
+                <span class="text-gray-500">Subtotal</span>
+                <span id="subtotal" class="font-semibold text-gray-900">₹797</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-500">Delivery</span>
+                <span id="delivery" class="font-semibold text-green-600">Free</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-500">GST (5%)</span>
+                <span id="gst" class="font-semibold text-gray-900">₹40</span>
+              </div>
+              <hr class="border-gray-100">
+              <div class="flex justify-between text-lg">
+                <span class="font-bold text-gray-900">Total</span>
+                <span id="total" class="font-black text-primary text-2xl">₹837</span>
+              </div>
+            </div>
+            <button id="checkoutBtn" class="w-full mt-6 bg-primary text-white py-3.5 rounded-full font-bold text-lg hover:bg-orange-500 transition-all hover:shadow-xl hover:shadow-primary/30">
+              Proceed to Checkout
+            </button>
+            <a href="menu.html" class="block text-center mt-4 text-gray-400 hover:text-primary text-sm font-semibold transition-colors">
+              <i class="fa-solid fa-arrow-left mr-1"></i> Continue Shopping
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Empty Cart (hidden by default) -->
+      <div id="emptyCart" class="hidden text-center py-20">
+        <div class="text-8xl mb-6 text-gray-200">
+          <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+        <h2 class="text-3xl font-bold text-gray-900 mb-3">Your cart is empty</h2>
+        <p class="text-gray-500 mb-8">Looks like you haven't added anything yet.</p>
+        <a href="menu.html" class="inline-flex bg-primary text-white px-8 py-3.5 rounded-full font-bold hover:bg-orange-500 transition-all items-center gap-2">
+          <i class="fa-solid fa-utensils"></i> Browse Menu
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-950 text-gray-400 py-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 text-center text-sm">
+      &copy; 2026 FoodieExpress. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-gray-900 text-white px-6 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-500">
+    <i class="fa-solid fa-check-circle text-green-400 text-xl"></i>
+    <span id="toastMsg">Cart updated!</span>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    // Mobile menu
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // Cart functionality
+    function updateCart() {
+      const items = document.querySelectorAll('.cart-item');
+      const emptyCart = document.getElementById('emptyCart');
+      const cartItems = document.getElementById('cartItems');
+      const itemCount = document.getElementById('itemCount');
+      const subtotalEl = document.getElementById('subtotal');
+      const gstEl = document.getElementById('gst');
+      const totalEl = document.getElementById('total');
+      const cartBadge = document.getElementById('cartBadge');
+
+      let subtotal = 0;
+      let count = 0;
+
+      items.forEach(item => {
+        const qty = parseInt(item.querySelector('.qty').textContent);
+        const priceText = item.querySelector('.item-total').textContent;
+        const price = parseInt(priceText.replace('₹', ''));
+        subtotal += price;
+        count += qty;
+      });
+
+      if (count === 0) {
+        emptyCart.classList.remove('hidden');
+        cartItems.classList.add('hidden');
+        itemCount.textContent = '0';
+        cartBadge.textContent = '0';
+      } else {
+        emptyCart.classList.add('hidden');
+        cartItems.classList.remove('hidden');
+        itemCount.textContent = count;
+        cartBadge.textContent = count;
+      }
+
+      const gst = Math.round(subtotal * 0.05);
+      const total = subtotal + gst;
+
+      subtotalEl.textContent = `₹${subtotal}`;
+      gstEl.textContent = `₹${gst}`;
+      totalEl.textContent = `₹${total}`;
+    }
+
+    // Quantity controls
+    document.querySelectorAll('.qty-up').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.cart-item');
+        const qtyEl = item.querySelector('.qty');
+        let qty = parseInt(qtyEl.textContent);
+        qty++;
+        qtyEl.textContent = qty;
+        const price = parseInt(item.querySelector('p').textContent.replace('₹', '').replace(' each', ''));
+        item.querySelector('.item-total').textContent = `₹${qty * price}`;
+        updateCart();
+        showToast('Quantity updated!');
+      });
+    });
+
+    document.querySelectorAll('.qty-down').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.cart-item');
+        const qtyEl = item.querySelector('.qty');
+        let qty = parseInt(qtyEl.textContent);
+        if (qty > 1) {
+          qty--;
+          qtyEl.textContent = qty;
+          const price = parseInt(item.querySelector('p').textContent.replace('₹', '').replace(' each', ''));
+          item.querySelector('.item-total').textContent = `₹${qty * price}`;
+          updateCart();
+          showToast('Quantity updated!');
+        }
+      });
+    });
+
+    // Remove item
+    document.querySelectorAll('.remove-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.cart-item');
+        gsap.to(item, {
+          x: 100,
+          opacity: 0,
+          scale: 0.9,
+          duration: 0.3,
+          ease: 'power2.in',
+          onComplete: () => {
+            item.remove();
+            updateCart();
+            showToast('Item removed');
+          }
+        });
+      });
+    });
+
+    // Clear all
+    document.getElementById('clearCart').addEventListener('click', () => {
+      const items = document.querySelectorAll('.cart-item');
+      gsap.to(items, {
+        x: 100,
+        opacity: 0,
+        scale: 0.9,
+        duration: 0.3,
+        stagger: 0.05,
+        ease: 'power2.in',
+        onComplete: () => {
+          items.forEach(i => i.remove());
+          updateCart();
+          showToast('Cart cleared');
+        }
+      });
+    });
+
+    // Checkout
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      showToast('Order placed successfully! 🎉');
+    });
+
+    // Toast
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastMsg');
+
+    function showToast(msg) {
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2000);
+    }
+
+    // GSAP entrance animation for cart items
+    gsap.from('.cart-item', {
+      y: 30,
+      opacity: 0,
+      duration: 0.5,
+      stagger: 0.1,
+      ease: 'power2.out',
+    });
+
+    // GSAP summary card
+    gsap.from('.sticky', {
+      scrollTrigger: {
+        trigger: '.sticky',
+        start: 'top 85%',
+      },
+      x: 40,
+      opacity: 0,
+      duration: 0.6,
+      ease: 'power2.out',
+    });
+  </script>
+</body>
+</html>

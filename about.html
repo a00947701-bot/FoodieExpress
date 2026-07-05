@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | FoodieExpress</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: '#ff6b35', dark: '#111827' },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="font-sans antialiased bg-white text-gray-900 overflow-x-hidden">
+
+  <!-- Navbar -->
+  <nav class="bg-white/90 backdrop-blur-lg shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <a href="index.html" class="flex items-center gap-2 text-2xl font-extrabold text-primary">
+          <i class="fa-solid fa-burger text-3xl"></i> FoodieExpress
+        </a>
+        <div class="hidden md:flex items-center gap-6">
+          <a href="index.html" class="font-semibold text-gray-600 hover:text-primary transition-colors">Home</a>
+          <a href="menu.html" class="font-semibold text-gray-600 hover:text-primary transition-colors">Menu</a>
+          <a href="about.html" class="font-semibold text-primary">About</a>
+          <a href="contact.html" class="font-semibold text-gray-600 hover:text-primary transition-colors">Contact</a>
+          <a href="cart.html" class="relative font-semibold text-gray-600 hover:text-primary transition-colors">
+            <i class="fa-solid fa-cart-shopping text-xl"></i>
+            <span class="absolute -top-2 -right-4 bg-primary text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+          </a>
+          <a href="login.html" class="bg-primary text-white px-6 py-2.5 rounded-full font-bold hover:bg-orange-500 transition-all hover:shadow-lg hover:shadow-primary/30">Login</a>
+        </div>
+        <button id="menuBtn" class="md:hidden text-2xl text-gray-700">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="md:hidden hidden bg-white border-t px-4 py-4 space-y-3">
+      <a href="index.html" class="block font-semibold text-gray-600">Home</a>
+      <a href="menu.html" class="block font-semibold text-gray-600">Menu</a>
+      <a href="about.html" class="block font-semibold text-primary">About</a>
+      <a href="contact.html" class="block font-semibold text-gray-600">Contact</a>
+      <a href="cart.html" class="block font-semibold text-gray-600">Cart</a>
+      <a href="login.html" class="block text-center bg-primary text-white px-6 py-2.5 rounded-full font-bold">Login</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative py-24 lg:py-32 bg-gray-900 text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-20">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1600&q=80" alt="" class="w-full h-full object-cover">
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="about-hero inline-block bg-primary/90 text-white px-4 py-1.5 rounded-full text-sm font-semibold mb-6">Our Story</span>
+      <h1 class="about-hero text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-6">
+        We Bring <span class="text-primary">Delight</span><br>To Your Plate
+      </h1>
+      <p class="about-hero text-gray-300 max-w-2xl mx-auto text-lg">
+        From our kitchen to your doorstep — we're on a mission to make great food accessible to everyone.
+      </p>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="story-left">
+          <span class="text-primary font-semibold text-sm uppercase tracking-widest">Who We Are</span>
+          <h2 class="text-4xl lg:text-5xl font-black text-gray-900 mt-3 mb-6">More Than Just<br>A Food Delivery</h2>
+          <p class="text-gray-500 mb-4">
+            FoodieExpress was born from a simple idea: great food should be just a tap away. 
+            We partner with the best local restaurants and chefs to bring you an unparalleled 
+            dining experience at home.
+          </p>
+          <p class="text-gray-500 mb-6">
+            Every order is prepared with love, packed with care, and delivered with speed. 
+            Quality isn't just a promise — it's our obsession.
+          </p>
+          <div class="flex flex-wrap gap-8">
+            <div>
+              <span class="text-4xl font-black text-primary">50+</span>
+              <p class="text-gray-400 text-sm font-medium">Restaurant Partners</p>
+            </div>
+            <div>
+              <span class="text-4xl font-black text-primary">10K+</span>
+              <p class="text-gray-400 text-sm font-medium">Happy Customers</p>
+            </div>
+            <div>
+              <span class="text-4xl font-black text-primary">30min</span>
+              <p class="text-gray-400 text-sm font-medium">Avg. Delivery Time</p>
+            </div>
+          </div>
+        </div>
+        <div class="story-right relative">
+          <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600&q=80" alt="" class="rounded-3xl shadow-2xl">
+          <div class="absolute -bottom-6 -left-6 bg-primary text-white p-6 rounded-2xl shadow-xl hidden sm:block">
+            <i class="fa-solid fa-quote-left text-3xl mb-2"></i>
+            <p class="font-semibold">"Best food experience<br>I've ever had!"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="text-primary font-semibold text-sm uppercase tracking-widest">What Drives Us</span>
+        <h2 class="text-4xl lg:text-5xl font-black text-gray-900 mt-3">Our Core Values</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="value-card bg-white rounded-2xl p-8 text-center shadow-lg border border-gray-100 hover:shadow-2xl transition-all duration-500">
+          <div class="w-16 h-16 bg-orange-50 rounded-xl flex items-center justify-center mx-auto mb-5 text-3xl text-primary">
+            <i class="fa-solid fa-leaf"></i>
+          </div>
+          <h5 class="text-lg font-bold text-gray-900 mb-2">Fresh Ingredients</h5>
+          <p class="text-gray-400 text-sm">Sourced daily from local farms for peak freshness.</p>
+        </div>
+        <div class="value-card bg-white rounded-2xl p-8 text-center shadow-lg border border-gray-100 hover:shadow-2xl transition-all duration-500">
+          <div class="w-16 h-16 bg-orange-50 rounded-xl flex items-center justify-center mx-auto mb-5 text-3xl text-primary">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <h5 class="text-lg font-bold text-gray-900 mb-2">Lightning Fast</h5>
+          <p class="text-gray-400 text-sm">Average 30-minute delivery, piping hot and fresh.</p>
+        </div>
+        <div class="value-card bg-white rounded-2xl p-8 text-center shadow-lg border border-gray-100 hover:shadow-2xl transition-all duration-500">
+          <div class="w-16 h-16 bg-orange-50 rounded-xl flex items-center justify-center mx-auto mb-5 text-3xl text-primary">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h5 class="text-lg font-bold text-gray-900 mb-2">Quality Promise</h5>
+          <p class="text-gray-400 text-sm">Every dish crafted by expert chefs, guaranteed.</p>
+        </div>
+        <div class="value-card bg-white rounded-2xl p-8 text-center shadow-lg border border-gray-100 hover:shadow-2xl transition-all duration-500">
+          <div class="w-16 h-16 bg-orange-50 rounded-xl flex items-center justify-center mx-auto mb-5 text-3xl text-primary">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <h5 class="text-lg font-bold text-gray-900 mb-2">Customer Love</h5>
+          <p class="text-gray-400 text-sm">Your satisfaction is our top priority, always.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="text-primary font-semibold text-sm uppercase tracking-widest">Our People</span>
+        <h2 class="text-4xl lg:text-5xl font-black text-gray-900 mt-3">Meet Our Chefs</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="chef-card bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 group">
+          <div class="overflow-hidden h-72">
+            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&q=80" alt="" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          </div>
+          <div class="p-5 text-center">
+            <h5 class="font-bold text-gray-900">Chef Marco</h5>
+            <p class="text-gray-400 text-sm">Head Chef, Italian</p>
+          </div>
+        </div>
+        <div class="chef-card bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 group">
+          <div class="overflow-hidden h-72">
+            <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?w=400&q=80" alt="" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          </div>
+          <div class="p-5 text-center">
+            <h5 class="font-bold text-gray-900">Chef Ananya</h5>
+            <p class="text-gray-400 text-sm">Head Chef, Indian</p>
+          </div>
+        </div>
+        <div class="chef-card bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 group">
+          <div class="overflow-hidden h-72">
+            <img src="https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?w=400&q=80" alt="" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          </div>
+          <div class="p-5 text-center">
+            <h5 class="font-bold text-gray-900">Chef Tanaka</h5>
+            <p class="text-gray-400 text-sm">Sushi Master</p>
+          </div>
+        </div>
+        <div class="chef-card bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 group">
+          <div class="overflow-hidden h-72">
+            <img src="https://images.unsplash.com/photo-1566554273541-37a9ca77b91f?w=400&q=80" alt="" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          </div>
+          <div class="p-5 text-center">
+            <h5 class="font-bold text-gray-900">Chef Pierre</h5>
+            <p class="text-gray-400 text-sm">Pastry Chef</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="relative py-20 bg-gray-900 text-white text-center overflow-hidden">
+    <div class="absolute inset-0 opacity-10 text-8xl flex items-center justify-center gap-20">
+      <span>🍕</span><span>🍔</span><span>🌮</span><span>🍝</span>
+    </div>
+    <div class="relative z-10 max-w-2xl mx-auto px-4">
+      <h2 class="text-3xl lg:text-4xl font-black mb-4">Ready to Experience the Best?</h2>
+      <p class="text-gray-400 mb-8">Join thousands of happy customers who love FoodieExpress.</p>
+      <a href="menu.html" class="inline-flex bg-primary text-white px-8 py-3.5 rounded-full font-bold text-lg hover:bg-orange-500 transition-all hover:shadow-xl items-center gap-2">
+        Order Now <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-950 text-gray-400 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <h5 class="text-white font-bold text-lg mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-burger text-primary"></i> FoodieExpress
+          </h5>
+          <p class="text-sm">Fresh, fast, and delicious — delivered to your doorstep.</p>
+        </div>
+        <div>
+          <h6 class="text-white font-bold mb-4">Quick Links</h6>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html" class="hover:text-primary transition-colors">Home</a></li>
+            <li><a href="menu.html" class="hover:text-primary transition-colors">Menu</a></li>
+            <li><a href="about.html" class="hover:text-primary transition-colors">About</a></li>
+            <li><a href="contact.html" class="hover:text-primary transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h6 class="text-white font-bold mb-4">Categories</h6>
+          <ul class="space-y-2 text-sm">
+            <li><a href="menu.html" class="hover:text-primary transition-colors">Pizza</a></li>
+            <li><a href="menu.html" class="hover:text-primary transition-colors">Burgers</a></li>
+            <li><a href="menu.html" class="hover:text-primary transition-colors">Biryani</a></li>
+            <li><a href="menu.html" class="hover:text-primary transition-colors">Desserts</a></li>
+          </ul>
+        </div>
+        <div>
+          <h6 class="text-white font-bold mb-4">Follow Us</h6>
+          <div class="flex gap-3 text-2xl">
+            <a href="#" class="hover:text-primary transition-colors"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" class="hover:text-primary transition-colors"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="hover:text-primary transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="hover:text-primary transition-colors"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-8 text-center text-sm">
+        &copy; 2026 FoodieExpress. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    gsap.from('.about-hero', { y: 50, opacity: 0, duration: 0.8, stagger: 0.2, ease: 'power3.out' });
+    gsap.from('.story-left', { scrollTrigger: { trigger: '.story-left', start: 'top 80%' }, x: -50, opacity: 0, duration: 0.7, ease: 'power2.out' });
+    gsap.from('.story-right', { scrollTrigger: { trigger: '.story-right', start: 'top 80%' }, x: 50, opacity: 0, duration: 0.7, ease: 'power2.out' });
+    gsap.from('.value-card', { scrollTrigger: { trigger: '.value-card', start: 'top 85%' }, y: 40, opacity: 0, duration: 0.5, stagger: 0.12, ease: 'power2.out' });
+    gsap.from('.chef-card', { scrollTrigger: { trigger: '.chef-card', start: 'top 85%' }, y: 40, opacity: 0, duration: 0.5, stagger: 0.12, ease: 'power2.out' });
+  </script>
+</body>
+</html>

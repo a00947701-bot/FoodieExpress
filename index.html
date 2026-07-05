@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodieExpress | Fresh & Fast</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#ff6b35',
+            dark: '#111827',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="font-sans antialiased bg-white text-gray-900 overflow-x-hidden">
+
+  <!-- Navbar -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <a href="#" class="flex items-center gap-2 text-2xl font-extrabold text-primary">
+          <i class="fa-solid fa-burger text-3xl"></i>
+          FoodieExpress
+        </a>
+        <div class="hidden md:flex items-center gap-6">
+          <a href="#" class="font-semibold text-gray-700 hover:text-primary transition-colors">Home</a>
+          <a href="menu.html" class="font-semibold text-gray-700 hover:text-primary transition-colors">Menu</a>
+          <a href="#categories" class="font-semibold text-gray-700 hover:text-primary transition-colors">Categories</a>
+          <a href="#popular" class="font-semibold text-gray-700 hover:text-primary transition-colors">Popular</a>
+          <a href="cart.html" class="relative font-semibold text-gray-700 hover:text-primary transition-colors">
+            <i class="fa-solid fa-cart-shopping text-xl"></i>
+            <span id="cartBadge" class="absolute -top-2 -right-4 bg-primary text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+          </a>
+          <a href="login.html" class="bg-primary text-white px-6 py-2.5 rounded-full font-bold hover:bg-orange-500 transition-all hover:shadow-lg hover:shadow-primary/30">Login</a>
+        </div>
+        <button id="menuBtn" class="md:hidden text-2xl text-gray-700">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden bg-white/95 backdrop-blur-lg border-t">
+      <div class="px-4 py-4 space-y-3">
+        <a href="#" class="block font-semibold text-gray-700">Home</a>
+        <a href="menu.html" class="block font-semibold text-gray-700">Menu</a>
+        <a href="#categories" class="block font-semibold text-gray-700">Categories</a>
+        <a href="#popular" class="block font-semibold text-gray-700">Popular</a>
+        <a href="cart.html" class="block font-semibold text-gray-700">Cart</a>
+        <a href="login.html" class="block text-center bg-primary text-white px-6 py-2.5 rounded-full font-bold">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-black/40 z-10"></div>
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&q=80" alt="" class="w-full h-full object-cover">
+    </div>
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
+      <div class="max-w-3xl">
+        <span class="hero-item inline-block bg-primary/90 text-white px-4 py-1.5 rounded-full text-sm font-semibold mb-6">🔥 New: 50% Off First Order</span>
+        <h1 class="hero-item text-5xl sm:text-6xl lg:text-7xl font-black text-white leading-tight mb-6">
+          Delicious Food<br>Delivered To<br><span class="text-primary">Your Door</span>
+        </h1>
+        <p class="hero-item text-lg sm:text-xl text-gray-200 mb-8 max-w-xl">
+          Fresh meals, fast delivery, top chefs, and unforgettable taste — all in one click.
+        </p>
+        <div class="hero-item flex flex-wrap gap-4">
+          <a href="menu.html" class="bg-primary text-white px-8 py-3.5 rounded-full font-bold text-lg hover:bg-orange-500 transition-all hover:shadow-xl hover:shadow-primary/30 inline-flex items-center gap-2">
+            Order Now <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#popular" class="border-2 border-white text-white px-8 py-3.5 rounded-full font-bold text-lg hover:bg-white hover:text-gray-900 transition-all inline-flex items-center gap-2">
+            View Menu <i class="fa-solid fa-chevron-down"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-bounce">
+      <i class="fa-solid fa-chevron-down text-white text-2xl"></i>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section id="categories" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="text-primary font-semibold text-sm uppercase tracking-widest">What We Serve</span>
+        <h2 class="text-4xl lg:text-5xl font-black text-gray-900 mt-3">Food Categories</h2>
+        <p class="text-gray-500 mt-3 max-w-lg mx-auto">Choose from a wide variety of delicious categories crafted just for you.</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="cat-card bg-white rounded-2xl p-8 text-center shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer border border-gray-100">
+          <div class="w-20 h-20 bg-orange-50 rounded-2xl flex items-center justify-center mx-auto mb-5 text-4xl text-primary">
+            <i class="fa-solid fa-pizza-slice"></i>
+          </div>
+          <h5 class="text-xl font-bold text-gray-900">Pizza</h5>
+          <p class="text-gray-400 text-sm mt-1">12+ items</p>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-8 text-center shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer border border-gray-100">
+          <div class="w-20 h-20 bg-orange-50 rounded-2xl flex items-center justify-center mx-auto mb-5 text-4xl text-primary">
+            <i class="fa-solid fa-burger"></i>
+          </div>
+          <h5 class="text-xl font-bold text-gray-900">Burgers</h5>
+          <p class="text-gray-400 text-sm mt-1">15+ items</p>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-8 text-center shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer border border-gray-100">
+          <div class="w-20 h-20 bg-orange-50 rounded-2xl flex items-center justify-center mx-auto mb-5 text-4xl text-primary">
+            <i class="fa-solid fa-bowl-rice"></i>
+          </div>
+          <h5 class="text-xl font-bold text-gray-900">Biryani</h5>
+          <p class="text-gray-400 text-sm mt-1">8+ items</p>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-8 text-center shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer border border-gray-100">
+          <div class="w-20 h-20 bg-orange-50 rounded-2xl flex items-center justify-center mx-auto mb-5 text-4xl text-primary">
+            <i class="fa-solid fa-ice-cream"></i>
+          </div>
+          <h5 class="text-xl font-bold text-gray-900">Desserts</h5>
+          <p class="text-gray-400 text-sm mt-1">20+ items</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Foods -->
+  <section id="popular" class="py-20 lg:py-28 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="text-primary font-semibold text-sm uppercase tracking-widest">Most Loved</span>
+        <h2 class="text-4xl lg:text-5xl font-black text-gray-900 mt-3">Popular Foods</h2>
+        <p class="text-gray-500 mt-3 max-w-lg mx-auto">Our customers' all-time favorites, packed with flavor.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="food-card bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 group">
+          <div class="relative overflow-hidden h-56">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute top-4 left-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-bold">-20%</div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h5 class="text-xl font-bold text-gray-900">Cheese Pizza</h5>
+              <span class="text-yellow-400 text-sm">★★★★★</span>
+            </div>
+            <p class="text-gray-500 text-sm mb-4">Loaded with mozzarella, cheddar & fresh garden toppings.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-3xl font-black text-primary">₹299</span>
+              <button class="add-cart bg-primary text-white px-5 py-2.5 rounded-full font-bold text-sm hover:bg-orange-500 transition-all hover:shadow-lg hover:shadow-primary/30">
+                <i class="fa-solid fa-plus mr-1"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="food-card bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 group">
+          <div class="relative overflow-hidden h-56">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h5 class="text-xl font-bold text-gray-900">Double Burger</h5>
+              <span class="text-yellow-400 text-sm">★★★★★</span>
+            </div>
+            <p class="text-gray-500 text-sm mb-4">Juicy beef patties with special sauce, cheese & fresh lettuce.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-3xl font-black text-primary">₹249</span>
+              <button class="add-cart bg-primary text-white px-5 py-2.5 rounded-full font-bold text-sm hover:bg-orange-500 transition-all hover:shadow-lg hover:shadow-primary/30">
+                <i class="fa-solid fa-plus mr-1"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="food-card bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 group">
+          <div class="relative overflow-hidden h-56">
+            <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=600&q=80" alt="" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute top-4 left-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-bold">Bestseller</div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h5 class="text-xl font-bold text-gray-900">Chicken Biryani</h5>
+              <span class="text-yellow-400 text-sm">★★★★★</span>
+            </div>
+            <p class="text-gray-500 text-sm mb-4">Traditional dum biryani with aromatic spices & tender chicken.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-3xl font-black text-primary">₹349</span>
+              <button class="add-cart bg-primary text-white px-5 py-2.5 rounded-full font-bold text-sm hover:bg-orange-500 transition-all hover:shadow-lg hover:shadow-primary/30">
+                <i class="fa-solid fa-plus mr-1"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offer Section -->
+  <section class="relative py-24 lg:py-32 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-primary to-orange-600"></div>
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-10 left-10 text-8xl">🍕</div>
+      <div class="absolute bottom-10 right-10 text-8xl">🍔</div>
+      <div class="absolute top-1/2 right-1/4 text-6xl">🌮</div>
+    </div>
+    <div class="relative z-10 max-w-4xl mx-auto text-center px-4 text-white">
+      <span class="inline-block bg-white/20 text-white px-4 py-1.5 rounded-full text-sm font-semibold mb-6">🎉 Limited Time Offer</span>
+      <h2 class="text-5xl sm:text-6xl lg:text-7xl font-black mb-4">50% OFF</h2>
+      <p class="text-xl sm:text-2xl font-medium mb-2">On Your First Order</p>
+      <p class="text-white/80 mb-8 max-w-md mx-auto">Use code <span class="font-bold bg-white/20 px-3 py-1 rounded-lg">FOODIE50</span> at checkout</p>
+      <button class="bg-white text-primary px-10 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-all hover:shadow-2xl inline-flex items-center gap-2">
+        Claim Offer <i class="fa-solid fa-gift"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="text-primary font-semibold text-sm uppercase tracking-widest">Testimonials</span>
+        <h2 class="text-4xl lg:text-5xl font-black text-gray-900 mt-3">What Our Customers Say</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="testimonial-card bg-white rounded-3xl p-8 shadow-lg border border-gray-100">
+          <div class="flex text-yellow-400 mb-4">★★★★★</div>
+          <p class="text-gray-600 mb-6">"Best delivery service in town! The food arrived hot and fresh. Highly recommend the biryani!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary font-bold">RK</div>
+            <div>
+              <h6 class="font-bold text-gray-900">Rahul Kumar</h6>
+              <span class="text-sm text-gray-400">Regular Customer</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card bg-white rounded-3xl p-8 shadow-lg border border-gray-100">
+          <div class="flex text-yellow-400 mb-4">★★★★★</div>
+          <p class="text-gray-600 mb-6">"Amazing variety and great prices. The double burger is a must-try!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary font-bold">SP</div>
+            <div>
+              <h6 class="font-bold text-gray-900">Priya Sharma</h6>
+              <span class="text-sm text-gray-400">Food Blogger</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card bg-white rounded-3xl p-8 shadow-lg border border-gray-100">
+          <div class="flex text-yellow-400 mb-4">★★★★★</div>
+          <p class="text-gray-600 mb-6">"Super fast delivery and the pizza was incredible. Will order again for sure!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary font-bold">AV</div>
+            <div>
+              <h6 class="font-bold text-gray-900">Amit Verma</h6>
+              <span class="text-sm text-gray-400">Verified Buyer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="py-20 bg-gray-900 text-white">
+    <div class="max-w-3xl mx-auto text-center px-4">
+      <h2 class="text-3xl lg:text-4xl font-black mb-4">Stay in the Loop</h2>
+      <p class="text-gray-400 mb-8">Get exclusive deals, new menu updates, and food inspiration.</p>
+      <form class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+        <input type="email" placeholder="Enter your email" class="flex-1 px-6 py-3.5 rounded-full text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary">
+        <button class="bg-primary text-white px-8 py-3.5 rounded-full font-bold hover:bg-orange-500 transition-all whitespace-nowrap">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-950 text-gray-400 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <h5 class="text-white font-bold text-lg mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-burger text-primary"></i> FoodieExpress
+          </h5>
+          <p class="text-sm">Fresh, fast, and delicious — delivered to your doorstep.</p>
+        </div>
+        <div>
+          <h6 class="text-white font-bold mb-4">Quick Links</h6>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-primary transition-colors">Home</a></li>
+            <li><a href="menu.html" class="hover:text-primary transition-colors">Menu</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">About</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h6 class="text-white font-bold mb-4">Categories</h6>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-primary transition-colors">Pizza</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">Burgers</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">Biryani</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">Desserts</a></li>
+          </ul>
+        </div>
+        <div>
+          <h6 class="text-white font-bold mb-4">Follow Us</h6>
+          <div class="flex gap-3 text-2xl">
+            <a href="#" class="hover:text-primary transition-colors"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" class="hover:text-primary transition-colors"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="hover:text-primary transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="hover:text-primary transition-colors"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-8 text-center text-sm">
+        &copy; 2026 FoodieExpress. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-gray-900 text-white px-6 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-500">
+    <i class="fa-solid fa-check-circle text-green-400 text-xl"></i>
+    <span id="toastMsg">Added to cart!</span>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('bg-white/90', 'backdrop-blur-lg', 'shadow-lg');
+        navbar.classList.remove('bg-transparent');
+      } else {
+        navbar.classList.remove('bg-white/90', 'backdrop-blur-lg', 'shadow-lg');
+        navbar.classList.add('bg-transparent');
+      }
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // GSAP Hero Animations
+    gsap.from('.hero-item', {
+      y: 60,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.2,
+      ease: 'power3.out',
+    });
+
+    // GSAP Category Cards
+    gsap.from('.cat-card', {
+      scrollTrigger: {
+        trigger: '#categories',
+        start: 'top 80%',
+      },
+      y: 50,
+      opacity: 0,
+      duration: 0.6,
+      stagger: 0.15,
+      ease: 'power2.out',
+    });
+
+    // GSAP Food Cards
+    gsap.from('.food-card', {
+      scrollTrigger: {
+        trigger: '#popular',
+        start: 'top 80%',
+      },
+      y: 60,
+      opacity: 0,
+      duration: 0.7,
+      stagger: 0.2,
+      ease: 'power2.out',
+    });
+
+    // GSAP Testimonial Cards
+    gsap.from('.testimonial-card', {
+      scrollTrigger: {
+        trigger: '.testimonial-card',
+        start: 'top 85%',
+      },
+      y: 40,
+      opacity: 0,
+      duration: 0.6,
+      stagger: 0.15,
+      ease: 'power2.out',
+    });
+
+    // Add to cart functionality
+    const cartBadge = document.getElementById('cartBadge');
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastMsg');
+    let cartCount = 0;
+
+    document.querySelectorAll('.add-cart').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cartCount++;
+        cartBadge.textContent = cartCount;
+        toastMsg.textContent = 'Added to cart!';
+        toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+        toast.classList.add('translate-y-0', 'opacity-100');
+        setTimeout(() => {
+          toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+          toast.classList.remove('translate-y-0', 'opacity-100');
+        }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>

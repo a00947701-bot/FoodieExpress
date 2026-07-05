@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | FoodieExpress</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: '#ff6b35', dark: '#111827' },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="font-sans antialiased bg-white text-gray-900">
+
+  <!-- Navbar -->
+  <nav class="bg-white/90 backdrop-blur-lg shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <a href="index.html" class="flex items-center gap-2 text-2xl font-extrabold text-primary">
+          <i class="fa-solid fa-burger text-3xl"></i> FoodieExpress
+        </a>
+        <div class="hidden md:flex items-center gap-6">
+          <a href="index.html" class="font-semibold text-gray-600 hover:text-primary transition-colors">Home</a>
+          <a href="menu.html" class="font-semibold text-gray-600 hover:text-primary transition-colors">Menu</a>
+          <a href="about.html" class="font-semibold text-gray-600 hover:text-primary transition-colors">About</a>
+          <a href="contact.html" class="font-semibold text-primary">Contact</a>
+          <a href="cart.html" class="relative font-semibold text-gray-600 hover:text-primary transition-colors">
+            <i class="fa-solid fa-cart-shopping text-xl"></i>
+            <span class="absolute -top-2 -right-4 bg-primary text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+          </a>
+          <a href="login.html" class="bg-primary text-white px-6 py-2.5 rounded-full font-bold hover:bg-orange-500 transition-all hover:shadow-lg hover:shadow-primary/30">Login</a>
+        </div>
+        <button id="menuBtn" class="md:hidden text-2xl text-gray-700">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="md:hidden hidden bg-white border-t px-4 py-4 space-y-3">
+      <a href="index.html" class="block font-semibold text-gray-600">Home</a>
+      <a href="menu.html" class="block font-semibold text-gray-600">Menu</a>
+      <a href="about.html" class="block font-semibold text-gray-600">About</a>
+      <a href="contact.html" class="block font-semibold text-primary">Contact</a>
+      <a href="cart.html" class="block font-semibold text-gray-600">Cart</a>
+      <a href="login.html" class="block text-center bg-primary text-white px-6 py-2.5 rounded-full font-bold">Login</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <section class="py-20 lg:py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="contact-header inline-block bg-primary/10 text-primary px-4 py-1.5 rounded-full text-sm font-semibold mb-6">Get in Touch</span>
+      <h1 class="contact-header text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 mb-4">
+        We'd Love to <span class="text-primary">Hear</span> From You
+      </h1>
+      <p class="contact-header text-gray-500 max-w-xl mx-auto text-lg">
+        Got a question, feedback, or just want to say hi? Drop us a message!
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12">
+
+        <!-- Contact Form -->
+        <div class="contact-form">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6">Send a Message</h2>
+          <form id="contactForm" class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Full Name</label>
+                <input type="text" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all bg-gray-50">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Email</label>
+                <input type="email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all bg-gray-50">
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1.5">Subject</label>
+              <input type="text" required placeholder="How can we help?" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all bg-gray-50">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1.5">Message</label>
+              <textarea rows="5" required placeholder="Write your message..." class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all bg-gray-50 resize-none"></textarea>
+            </div>
+            <button type="submit" class="bg-primary text-white px-8 py-3.5 rounded-full font-bold text-lg hover:bg-orange-500 transition-all hover:shadow-xl hover:shadow-primary/30 inline-flex items-center gap-2">
+              Send Message <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info space-y-8">
+          <div>
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Contact Information</h2>
+            <p class="text-gray-500 mb-8">Feel free to reach out through any of the channels below.</p>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center text-primary text-xl flex-shrink-0">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div>
+              <h5 class="font-bold text-gray-900">Address</h5>
+              <p class="text-gray-500">123 Foodie Lane, Culinary District,<br>New Delhi, 110001</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center text-primary text-xl flex-shrink-0">
+              <i class="fa-solid fa-phone"></i>
+            </div>
+            <div>
+              <h5 class="font-bold text-gray-900">Phone</h5>
+              <p class="text-gray-500">+91 1800-123-4567</p>
+              <p class="text-gray-400 text-sm">Mon-Sat, 9AM - 10PM</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center text-primary text-xl flex-shrink-0">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div>
+              <h5 class="font-bold text-gray-900">Email</h5>
+              <p class="text-gray-500">hello@foodieexpress.com</p>
+              <p class="text-gray-400 text-sm">We reply within 24 hours</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center text-primary text-xl flex-shrink-0">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <div>
+              <h5 class="font-bold text-gray-900">Working Hours</h5>
+              <p class="text-gray-500">Mon - Sat: 9:00 AM - 10:00 PM</p>
+              <p class="text-gray-500">Sun: 10:00 AM - 8:00 PM</p>
+            </div>
+          </div>
+
+          <div class="pt-4">
+            <h5 class="font-bold text-gray-900 mb-3">Follow Us</h5>
+            <div class="flex gap-3 text-2xl">
+              <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-500 hover:bg-primary hover:text-white transition-all"><i class="fa-brands fa-facebook"></i></a>
+              <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-500 hover:bg-primary hover:text-white transition-all"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-500 hover:bg-primary hover:text-white transition-all"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-500 hover:bg-primary hover:text-white transition-all"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Map placeholder -->
+  <section class="pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gray-200 rounded-3xl h-80 flex items-center justify-center text-gray-400">
+        <div class="text-center">
+          <i class="fa-solid fa-map-location-dot text-5xl mb-4"></i>
+          <p class="font-semibold">Map Integration Here</p>
+          <p class="text-sm">123 Foodie Lane, New Delhi</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-950 text-gray-400 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <h5 class="text-white font-bold text-lg mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-burger text-primary"></i> FoodieExpress
+          </h5>
+          <p class="text-sm">Fresh, fast, and delicious — delivered to your doorstep.</p>
+        </div>
+        <div>
+          <h6 class="text-white font-bold mb-4">Quick Links</h6>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html" class="hover:text-primary transition-colors">Home</a></li>
+            <li><a href="menu.html" class="hover:text-primary transition-colors">Menu</a></li>
+            <li><a href="about.html" class="hover:text-primary transition-colors">About</a></li>
+            <li><a href="contact.html" class="hover:text-primary transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h6 class="text-white font-bold mb-4">Categories</h6>
+          <ul class="space-y-2 text-sm">
+            <li><a href="menu.html" class="hover:text-primary transition-colors">Pizza</a></li>
+            <li><a href="menu.html" class="hover:text-primary transition-colors">Burgers</a></li>
+            <li><a href="menu.html" class="hover:text-primary transition-colors">Biryani</a></li>
+            <li><a href="menu.html" class="hover:text-primary transition-colors">Desserts</a></li>
+          </ul>
+        </div>
+        <div>
+          <h6 class="text-white font-bold mb-4">Follow Us</h6>
+          <div class="flex gap-3 text-2xl">
+            <a href="#" class="hover:text-primary transition-colors"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" class="hover:text-primary transition-colors"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="hover:text-primary transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="hover:text-primary transition-colors"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-8 text-center text-sm">
+        &copy; 2026 FoodieExpress. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-green-600 text-white px-6 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-500">
+    <i class="fa-solid fa-check-circle text-white text-xl"></i>
+    <span id="toastMsg">Message sent successfully!</span>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    gsap.from('.contact-header', { y: 40, opacity: 0, duration: 0.8, stagger: 0.15, ease: 'power3.out' });
+    gsap.from('.contact-form', { scrollTrigger: { trigger: '.contact-form', start: 'top 80%' }, x: -40, opacity: 0, duration: 0.7, ease: 'power2.out' });
+    gsap.from('.contact-info', { scrollTrigger: { trigger: '.contact-info', start: 'top 80%' }, x: 40, opacity: 0, duration: 0.7, ease: 'power2.out' });
+
+    // Form submit
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastMsg');
+
+    function showToast(msg) {
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2500);
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('Message sent successfully! We\'ll get back to you soon.');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

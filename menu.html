@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu | FoodieExpress</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: '#ff6b35', dark: '#111827' },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="font-sans antialiased bg-gray-50 text-gray-900">
+
+  <!-- Navbar -->
+  <nav class="bg-white/90 backdrop-blur-lg shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <a href="index.html" class="flex items-center gap-2 text-2xl font-extrabold text-primary">
+          <i class="fa-solid fa-burger text-2xl"></i> FoodieExpress
+        </a>
+        <div class="hidden md:flex items-center gap-6">
+          <a href="index.html" class="font-semibold text-gray-600 hover:text-primary transition-colors">Home</a>
+          <a href="menu.html" class="font-semibold text-primary">Menu</a>
+          <a href="about.html" class="font-semibold text-gray-600 hover:text-primary transition-colors">About</a>
+          <a href="contact.html" class="font-semibold text-gray-600 hover:text-primary transition-colors">Contact</a>
+          <a href="cart.html" class="relative font-semibold text-gray-600 hover:text-primary transition-colors">
+            <i class="fa-solid fa-cart-shopping text-xl"></i>
+            <span id="cartBadge" class="absolute -top-2 -right-4 bg-primary text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+          </a>
+        </div>
+        <button id="menuBtn" class="md:hidden text-2xl text-gray-700">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="md:hidden hidden bg-white border-t px-4 py-4 space-y-3">
+      <a href="index.html" class="block font-semibold text-gray-600">Home</a>
+      <a href="menu.html" class="block font-semibold text-primary">Menu</a>
+      <a href="about.html" class="block font-semibold text-gray-600">About</a>
+      <a href="contact.html" class="block font-semibold text-gray-600">Contact</a>
+      <a href="cart.html" class="block font-semibold text-gray-600">Cart</a>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-4xl lg:text-5xl font-black text-gray-900 mb-3">
+        Our <span class="text-primary">Menu</span>
+      </h1>
+      <p class="text-gray-500 max-w-lg mx-auto">Explore our delicious range of freshly prepared meals.</p>
+    </div>
+  </section>
+
+  <!-- Search & Filters -->
+  <section class="py-8 sticky top-16 lg:top-20 bg-gray-50 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row gap-4 items-center justify-between mb-6">
+        <div class="relative w-full sm:w-96">
+          <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+          <input id="searchInput" type="search" placeholder="Search dishes..." class="w-full pl-12 pr-4 py-3 rounded-full border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white shadow-sm">
+        </div>
+        <div class="flex gap-2 flex-wrap justify-center" id="filterBtns">
+          <button class="filter-btn active px-5 py-2 rounded-full font-semibold text-sm transition-all" data-filter="all">All</button>
+          <button class="filter-btn px-5 py-2 rounded-full font-semibold text-sm transition-all" data-filter="pizza">Pizza</button>
+          <button class="filter-btn px-5 py-2 rounded-full font-semibold text-sm transition-all" data-filter="burger">Burger</button>
+          <button class="filter-btn px-5 py-2 rounded-full font-semibold text-sm transition-all" data-filter="biryani">Biryani</button>
+          <button class="filter-btn px-5 py-2 rounded-full font-semibold text-sm transition-all" data-filter="pasta">Pasta</button>
+          <button class="filter-btn px-5 py-2 rounded-full font-semibold text-sm transition-all" data-filter="dessert">Dessert</button>
+          <button class="filter-btn px-5 py-2 rounded-full font-semibold text-sm transition-all" data-filter="drinks">Drinks</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Food Grid -->
+  <section class="pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="foodGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+        <!-- Pizza -->
+        <div class="food-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 group" data-category="pizza" data-name="Cheese Pizza" data-price="299">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80" alt="" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <span class="absolute top-3 left-3 bg-primary text-white text-xs px-3 py-1 rounded-full font-bold">Best Seller</span>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-1">
+              <h5 class="font-bold text-gray-900">Cheese Pizza</h5>
+              <span class="text-yellow-400 text-xs">★★★★★</span>
+            </div>
+            <p class="text-gray-400 text-xs mb-1">(250 Reviews)</p>
+            <p class="text-gray-500 text-sm mb-4 line-clamp-2">Loaded with mozzarella, cheddar & fresh toppings.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-2xl font-black text-primary">₹299</span>
+              <button class="add-cart bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-orange-500 transition-all hover:shadow-lg">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Burger -->
+        <div class="food-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 group" data-category="burger" data-name="Chicken Burger" data-price="199">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" alt="" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-1">
+              <h5 class="font-bold text-gray-900">Chicken Burger</h5>
+              <span class="text-yellow-400 text-xs">★★★★☆</span>
+            </div>
+            <p class="text-gray-400 text-xs mb-1">(180 Reviews)</p>
+            <p class="text-gray-500 text-sm mb-4">Crispy chicken with fresh lettuce & mayo.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-2xl font-black text-primary">₹199</span>
+              <button class="add-cart bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-orange-500 transition-all hover:shadow-lg">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Biryani -->
+        <div class="food-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 group" data-category="biryani" data-name="Chicken Biryani" data-price="349">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=400&q=80" alt="" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <span class="absolute top-3 left-3 bg-green-500 text-white text-xs px-3 py-1 rounded-full font-bold">Popular</span>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-1">
+              <h5 class="font-bold text-gray-900">Chicken Biryani</h5>
+              <span class="text-yellow-400 text-xs">★★★★★</span>
+            </div>
+            <p class="text-gray-400 text-xs mb-1">(320 Reviews)</p>
+            <p class="text-gray-500 text-sm mb-4">Traditional dum biryani with aromatic spices.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-2xl font-black text-primary">₹349</span>
+              <button class="add-cart bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-orange-500 transition-all hover:shadow-lg">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pasta -->
+        <div class="food-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 group" data-category="pasta" data-name="Creamy Pasta" data-price="249">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&q=80" alt="" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-1">
+              <h5 class="font-bold text-gray-900">Creamy Pasta</h5>
+              <span class="text-yellow-400 text-xs">★★★★☆</span>
+            </div>
+            <p class="text-gray-400 text-xs mb-1">(145 Reviews)</p>
+            <p class="text-gray-500 text-sm mb-4">Al dente pasta in rich cream sauce.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-2xl font-black text-primary">₹249</span>
+              <button class="add-cart bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-orange-500 transition-all hover:shadow-lg">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Veg Pizza -->
+        <div class="food-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 group" data-category="pizza" data-name="Veg Pizza" data-price="249">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80" alt="" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-1">
+              <h5 class="font-bold text-gray-900">Veg Pizza</h5>
+              <span class="text-yellow-400 text-xs">★★★★☆</span>
+            </div>
+            <p class="text-gray-400 text-xs mb-1">(98 Reviews)</p>
+            <p class="text-gray-500 text-sm mb-4">Fresh bell peppers, olives & mushrooms.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-2xl font-black text-primary">₹249</span>
+              <button class="add-cart bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-orange-500 transition-all hover:shadow-lg">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Double Burger -->
+        <div class="food-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 group" data-category="burger" data-name="Double Burger" data-price="349">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&q=80" alt="" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <span class="absolute top-3 left-3 bg-primary text-white text-xs px-3 py-1 rounded-full font-bold">-15%</span>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-1">
+              <h5 class="font-bold text-gray-900">Double Burger</h5>
+              <span class="text-yellow-400 text-xs">★★★★★</span>
+            </div>
+            <p class="text-gray-400 text-xs mb-1">(210 Reviews)</p>
+            <p class="text-gray-500 text-sm mb-4">Double patty with cheese & special sauce.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-2xl font-black text-primary">₹349</span>
+              <button class="add-cart bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-orange-500 transition-all hover:shadow-lg">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Egg Biryani -->
+        <div class="food-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 group" data-category="biryani" data-name="Egg Biryani" data-price="199">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400&q=80" alt="" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-1">
+              <h5 class="font-bold text-gray-900">Egg Biryani</h5>
+              <span class="text-yellow-400 text-xs">★★★★☆</span>
+            </div>
+            <p class="text-gray-400 text-xs mb-1">(76 Reviews)</p>
+            <p class="text-gray-500 text-sm mb-4">Flavorful biryani with boiled eggs & spices.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-2xl font-black text-primary">₹199</span>
+              <button class="add-cart bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-orange-500 transition-all hover:shadow-lg">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dessert -->
+        <div class="food-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 group" data-category="dessert" data-name="Gulab Jamun" data-price="149">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://images.unsplash.com/photo-1666174115688-e3993e895d14?w=400&q=80" alt="" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-1">
+              <h5 class="font-bold text-gray-900">Gulab Jamun</h5>
+              <span class="text-yellow-400 text-xs">★★★★★</span>
+            </div>
+            <p class="text-gray-400 text-xs mb-1">(134 Reviews)</p>
+            <p class="text-gray-500 text-sm mb-4">Soft dumplings soaked in rose syrup.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-2xl font-black text-primary">₹149</span>
+              <button class="add-cart bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-orange-500 transition-all hover:shadow-lg">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-gray-900 text-white px-6 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-500">
+    <i class="fa-solid fa-check-circle text-green-400 text-xl"></i>
+    <span id="toastMsg">Added to cart!</span>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    // Mobile menu
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // GSAP - stagger food cards
+    gsap.from('.food-card', {
+      scrollTrigger: {
+        trigger: '#foodGrid',
+        start: 'top 85%',
+      },
+      y: 40,
+      opacity: 0,
+      duration: 0.5,
+      stagger: 0.08,
+      ease: 'power2.out',
+    });
+
+    // Filter functionality
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const foodCards = document.querySelectorAll('.food-card');
+    const searchInput = document.getElementById('searchInput');
+
+    function filterFoods() {
+      const activeFilter = document.querySelector('.filter-btn.active')?.dataset?.filter || 'all';
+      const query = searchInput.value.toLowerCase().trim();
+
+      foodCards.forEach((card, i) => {
+        const category = card.dataset.category;
+        const name = card.dataset.name.toLowerCase();
+        const matchFilter = activeFilter === 'all' || category === activeFilter;
+        const matchSearch = name.includes(query);
+
+        if (matchFilter && matchSearch) {
+          card.style.display = 'block';
+          gsap.set(card, { clearProps: 'all' });
+          gsap.fromTo(card, { opacity: 0, y: 20, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, delay: i * 0.03 });
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('active', 'bg-primary', 'text-white');
+          b.classList.add('bg-gray-200', 'text-gray-600');
+        });
+        btn.classList.add('active', 'bg-primary', 'text-white');
+        btn.classList.remove('bg-gray-200', 'text-gray-600');
+        filterFoods();
+      });
+    });
+
+    // Set initial active state
+    document.querySelector('.filter-btn.active').classList.add('bg-primary', 'text-white');
+    document.querySelector('.filter-btn.active').classList.remove('bg-gray-200', 'text-gray-600');
+
+    searchInput.addEventListener('input', filterFoods);
+
+    // Add to cart
+    const cartBadge = document.getElementById('cartBadge');
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastMsg');
+    let cartCount = 0;
+
+    document.querySelectorAll('.add-cart').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cartCount++;
+        cartBadge.textContent = cartCount;
+        toastMsg.textContent = 'Added to cart!';
+        toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+        toast.classList.add('translate-y-0', 'opacity-100');
+        setTimeout(() => {
+          toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+          toast.classList.remove('translate-y-0', 'opacity-100');
+        }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>
